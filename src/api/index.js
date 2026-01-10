@@ -42,3 +42,12 @@ export const fetchCountries = async () => {
         console.log(error)
     }
 }
+
+export const fetchCities = async () => {
+    try{
+        const {data:{countries}} = await axios.get(`${url}/cities`)
+        return countries.map((country=>country.name))
+
+    }
+    
+}
